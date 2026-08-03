@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+  </defs>
+  <!-- Outermost petals (light pink, 8 petals) -->
+  <g opacity="0.65">
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#fbb6ce" transform="rotate(0 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#f9a8d4" transform="rotate(45 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#fbb6ce" transform="rotate(90 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#f9a8d4" transform="rotate(135 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#fbb6ce" transform="rotate(180 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#f9a8d4" transform="rotate(225 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#fbb6ce" transform="rotate(270 32 32)"/>
+    <path d="M32 4 C26 14, 24 24, 32 32 C40 24, 38 14, 32 4Z" fill="#f9a8d4" transform="rotate(315 32 32)"/>
+  </g>
+  <!-- Middle petals (medium pink, 8 petals, offset 22.5°) -->
+  <g opacity="0.82">
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#f472b6" transform="rotate(22.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#ec4899" transform="rotate(67.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#f472b6" transform="rotate(112.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#ec4899" transform="rotate(157.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#f472b6" transform="rotate(202.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#ec4899" transform="rotate(247.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#f472b6" transform="rotate(292.5 32 32)"/>
+    <path d="M32 10 C27.5 17, 26 25, 32 32 C38 25, 36.5 17, 32 10Z" fill="#ec4899" transform="rotate(337.5 32 32)"/>
+  </g>
+  <!-- Inner petals (deep pink, 8 petals) -->
+  <g opacity="0.92">
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#db2777" transform="rotate(0 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#be185d" transform="rotate(45 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#db2777" transform="rotate(90 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#be185d" transform="rotate(135 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#db2777" transform="rotate(180 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#be185d" transform="rotate(225 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#db2777" transform="rotate(270 32 32)"/>
+    <path d="M32 16 C29 22, 28 27, 32 32 C36 27, 35 22, 32 16Z" fill="#be185d" transform="rotate(315 32 32)"/>
+  </g>
+  <!-- Center (golden seed pod) -->
+  <circle cx="32" cy="32" r="6" fill="url(#cg)"/>
+  <circle cx="32" cy="32" r="4" fill="#fbbf24"/>
+  <!-- Seed dots -->
+  <circle cx="32" cy="30" r="0.9" fill="#92400e"/>
+  <circle cx="33.7" cy="31.2" r="0.9" fill="#92400e"/>
+  <circle cx="33.2" cy="33.3" r="0.9" fill="#92400e"/>
+  <circle cx="30.8" cy="33.3" r="0.9" fill="#92400e"/>
+  <circle cx="30.3" cy="31.2" r="0.9" fill="#92400e"/>
+  <circle cx="32" cy="34.2" r="0.7" fill="#92400e"/>
+  <circle cx="34.2" cy="32.8" r="0.7" fill="#92400e"/>
+  <circle cx="29.8" cy="32.8" r="0.7" fill="#92400e"/>
+</svg>

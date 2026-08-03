@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Deploy / log archives (may bundle .env, service-account keys, or DBs — never commit)
+*.zip
+
+# Database
+*.db
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+.env.*.local
+firebase-sa.json
+*service-account*.json
+*-sa.json
+*.publishsettings
+*.pfx
+*.p12
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase/
+.firebaserc
+
+# Source maps (never deploy to production)
+*.map
+
+# Test artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Misc
+resp.json
+mf_assessor.db
+app_logs/
+*.log
+pw_stdout.txt
+pw_stderr.txt
+*.png
+!frontend/public/**/*.png
+
+mf_assessor.db-wal
+mf_assessor.db-shm
+*.db-wal
+*.db-shm

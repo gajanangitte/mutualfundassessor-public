@@ -1,0 +1,18 @@
+/* TEAM */
+Name: Mutual Fund Assessor
+Site: https://mutualfundassessor.web.app
+Location: India
+
+/* TECHNOLOGY */
+Frontend: React, Vite, Tailwind CSS
+Backend: Python, FastAPI
+AI/ML: Custom ML Scoring Engine, Groq, Gemini
+Data: AMFI, MFAPI (10,000+ Indian mutual funds)
+Hosting: Firebase Hosting, Hugging Face Spaces
+Analytics: Google Analytics 4
+
+/* SITE */
+Last update: 2026-02-28
+Language: English (India)
+Standards: HTML5, CSS3, ES2024
+Software: Vite, React 18, FastAPI, PostgreSQL

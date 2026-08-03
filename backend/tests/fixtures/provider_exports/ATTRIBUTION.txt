@@ -1,0 +1,69 @@
+The provider export fixtures in this directory were copied from:
+https://github.com/aashishbhanawat/ArthSaarthi/tree/29937dfa8b38714cd7d2261212f22614d234a4e0/backend/app/tests/assets
+
+They contain synthetic or redacted investor data and are used only for parser
+regression testing.
+
+MIT License
+
+Copyright (c) 2025 Aashish Bhanawat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+cams_derived_transactions.csv was copied from:
+https://github.com/ajayrawatsap/mf_data/blob/e1c59d39009a3689fa3ea236da76dae0a7ec8917/data/output/sample_output/sample_output_mf_transactions.csv
+
+It is a sanitized CSV derived from a CAMS statement, not a provider-native
+download. It is retained to test CAS transaction semantics and exact column
+spellings.
+
+MIT License
+
+Copyright (c) 2021 ajayrawatsap
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Official source-format evidence (no public sample downloads are published):
+- CAMS CAS: https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement
+- KFintech CAS: https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement
+- MFCentral: https://www.mfcentral.com/
+- Groww reports: https://groww.in/help/stocks,-f&o,-ipo-&-mtf/searchable/where-can-i-find-my-groww-balance-statement--24
+- Zerodha CAS guidance: https://support.zerodha.com/category/console/portfolio/statement/articles/what-is-cas
+- SBI MF statement: https://www.sbimf.com/smart-statement
+
+These sites generate statements only after authentication or investor
+verification. Their files must not be scraped or committed without consent.
+All names, folios, units, values, dates, and report metadata in these
+regression fixtures are synthetic.

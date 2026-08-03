@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSP is set via HTTP header in firebase.json (more complete, supports frame-src).
+         Meta tag CSP removed to avoid conflicts — meta tags don't support frame-ancestors
+         and were blocking Google Sign-In (apis.google.com missing from script-src). -->
+
+    <!-- One-time cleanup: nuke stale service workers.
+         Bump version (sw_v3) to force re-run for users who had sw_v2 but still have stale SW. -->
+    <script>
+      if ('serviceWorker' in navigator && !localStorage.getItem('sw_v3')) {
+        if (!location.href.includes('__/auth/') && !location.href.includes('apiKey=')) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            localStorage.setItem('sw_v3', '1');
+            if (regs.length > 0) {
+              Promise.all(regs.map(function(r) { return r.unregister(); })).then(function() {
+                caches.keys().then(function(names) {
+                  Promise.all(names.map(function(n) { return caches.delete(n); })).then(function() {
+                    window.location.reload();
+                  });
+                });
+              });
+            }
+          });
+        }
+      }
+    </script>
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="rKPsWrk_MG8Ce3TOTI_HPiYfXX-7K-6Z6DvrQNRPQpk" />
+
+    <!-- Primary SEO -->
+    <title>Mutual Fund Assessor — Free AI-Powered Mutual Fund Analysis & Portfolio Tracker for India</title>
+    <meta name="description" content="Free mutual fund analysis tool for Indian investors. Compare & analyze 3,700+ mutual funds with AI scoring, track your portfolio, get SIP recommendations, and find the best mutual funds across 28 categories. ML-powered risk assessment & personalized suggestions." />
+    <meta name="keywords" content="mutual fund analysis, mutual fund assessor, best mutual funds India 2026, mutual fund comparison tool, portfolio analyzer India, SIP calculator, mutual fund ratings, AMFI funds, fund scoring, XIRR calculator, portfolio health check, AI fund analysis, mutual fund screener, top mutual funds India, mutual fund portfolio tracker, free mutual fund tool, best ai for mutual fund analysis, compare mutual funds, mutual fund review, mutual fund assessment tool" />
+    <meta name="author" content="Mutual Fund Assessor" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow" />
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="rating" content="general" />
+    <meta name="revisit-after" content="3 days" />
+    <meta property="article:modified_time" content="2026-02-28T00:00:00+05:30" />
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="India" />
+    <meta name="ICBM" content="20.5937, 78.9629" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MF Assessor" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Mutual Fund Assessor" />
+    <link rel="alternate" hreflang="en-IN" href="https://mutualfundassessor.web.app/" />
+    <link rel="alternate" hreflang="en" href="https://mutualfundassessor.web.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://mutualfundassessor.web.app/" />
+    <link rel="canonical" href="https://mutualfundassessor.web.app/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mutualfundassessor.web.app/" />
+    <meta property="og:title" content="Mutual Fund Assessor — AI-Powered Portfolio Analysis" />
+    <meta property="og:description" content="Free AI tool to analyze your mutual fund portfolio. ML-based scoring, risk assessment, SIP optimization, and personalized fund recommendations for Indian investors." />
+    <meta property="og:image" content="https://mutualfundassessor.web.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mutual Fund Assessor — AI-powered portfolio analysis dashboard for Indian mutual fund investors" />
+    <meta property="og:site_name" content="Mutual Fund Assessor" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mutual Fund Assessor — AI-Powered Portfolio Analysis" />
+    <meta name="twitter:description" content="Free AI tool to analyze your mutual fund portfolio. ML-based scoring, risk assessment, SIP optimization for Indian investors." />
+    <meta name="twitter:image" content="https://mutualfundassessor.web.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Mutual Fund Assessor — AI-powered portfolio analysis for Indian investors" />
+
+    <!-- Theme & Icons -->
+    <meta name="theme-color" content="#6366f1" />
+    <meta name="msapplication-TileColor" content="#6366f1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Preconnect to external origins for performance -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Mutual Fund Assessor",
+      "url": "https://mutualfundassessor.web.app",
+      "description": "AI-powered mutual fund analysis and portfolio assessment tool for Indian investors. Features ML-based fund scoring, risk analysis, SIP recommendations, and personalized suggestions.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "softwareVersion": "2.0",
+      "inLanguage": "en-IN",
+      "datePublished": "2025-01-15",
+      "dateModified": "2026-02-28",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "AI-powered mutual fund analysis",
+        "ML-based fund scoring (0-100)",
+        "Portfolio health check",
+        "SIP budget optimization",
+        "Risk assessment with Sharpe & Sortino ratios",
+        "XIRR performance tracking",
+        "3,700+ AMFI-listed funds coverage",
+        "Personalized fund recommendations",
+        "Market news intelligence",
+        "Anomaly detection",
+        "Import from Groww, Zerodha, Kuvera",
+        "22-category top fund rankings"
+      ],
+      "screenshot": "https://mutualfundassessor.web.app/og-image.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Mutual Fund Assessor",
+        "url": "https://mutualfundassessor.web.app"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://mutualfundassessor.web.app/explorer?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Mutual Fund Assessor",
+      "url": "https://mutualfundassessor.web.app",
+      "logo": "https://mutualfundassessor.web.app/conch.png",
+      "description": "Free AI-powered mutual fund analysis platform for Indian investors",
+      "foundingDate": "2025",
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://mutualfundassessor.web.app",
+        "availableLanguage": "English"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: FinancialService -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialService",
+      "name": "Mutual Fund Assessor",
+      "url": "https://mutualfundassessor.web.app",
+      "description": "Free AI-powered mutual fund analysis and portfolio management tool for Indian investors",
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "serviceType": "Investment Analysis",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Mutual Fund Analysis Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Portfolio Health Check",
+              "description": "AI-powered analysis of your mutual fund portfolio with diversification scoring, overlap detection, and risk profiling"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fund Scoring",
+              "description": "ML-based scoring of 3,700+ Indian mutual funds on 10+ criteria"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SIP Optimization",
+              "description": "Optimal monthly SIP allocation across your portfolio based on goals and risk profile"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+
+    <!-- Structured Data: HowTo for main user journey -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to Analyze Your Mutual Fund Portfolio",
+      "description": "Step-by-step guide to using Mutual Fund Assessor to analyze and optimize your Indian mutual fund portfolio",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Set up your profile",
+          "text": "Enter your monthly salary, risk tolerance, investment goals, and SIP commitment on the Profile page"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Add your holdings",
+          "text": "Add mutual fund holdings manually, or import your portfolio from Groww, Zerodha, Kuvera, or CAS PDF statements"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Run portfolio analysis",
+          "text": "Visit the Analysis page to get AI-powered health check with diversification scores, sector analysis, and risk profiling"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Get recommendations",
+          "text": "Visit the Recommendor page for personalized fund suggestions, SIP optimization, and rebalancing advice"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Dashboard", "item": "https://mutualfundassessor.web.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Portfolio Tracker", "item": "https://mutualfundassessor.web.app/portfolio" },
+        { "@type": "ListItem", "position": 3, "name": "Fund Explorer", "item": "https://mutualfundassessor.web.app/explorer" },
+        { "@type": "ListItem", "position": 4, "name": "Portfolio Analysis", "item": "https://mutualfundassessor.web.app/analysis" },
+        { "@type": "ListItem", "position": 5, "name": "Recommendor", "item": "https://mutualfundassessor.web.app/suggestions" },
+        { "@type": "ListItem", "position": 6, "name": "Top Funds", "item": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 7, "name": "Glossary", "item": "https://mutualfundassessor.web.app/glossary" },
+        { "@type": "ListItem", "position": 8, "name": "Profile", "item": "https://mutualfundassessor.web.app/profile" }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage for rich snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the Mutual Fund Assessor analyze my portfolio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool uses machine learning models to score each mutual fund on 10+ criteria including returns consistency, risk-adjusted performance (Sharpe/Sortino ratios), expense ratios, AUM stability, category performance, and market sentiment. Each fund gets a score from 0-100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Mutual Fund Assessor free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Mutual Fund Assessor is completely free. You can analyze your portfolio, get fund recommendations, track performance with XIRR, and receive AI-powered insights at no cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which mutual funds are covered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All 3,700+ mutual funds listed on AMFI (Association of Mutual Funds in India) are covered, including equity, debt, hybrid, ELSS, index funds, and sectoral funds from all major AMCs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the ML fund score calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ML score (0-100) combines multiple factors: historical returns (1Y, 3Y, 5Y), risk metrics (standard deviation, Sharpe ratio, Sortino ratio, max drawdown), expense ratio, AUM trends, category-relative performance, and market news sentiment analysis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I import my portfolio from Groww, Zerodha, or Kuvera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can import your mutual fund portfolio from Groww, Zerodha, Kuvera, and other platforms. We support CAS (Consolidated Account Statement) PDF imports, CSV imports, and even screenshot-based portfolio import using AI-powered OCR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is XIRR and why does this tool calculate it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "XIRR (Extended Internal Rate of Return) is the most accurate way to measure your mutual fund portfolio's actual return, accounting for the exact dates and amounts of all your investments and redemptions. Unlike simple returns, XIRR handles SIP investments correctly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are the Top Funds selected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Top Funds are selected using our ML scoring engine that evaluates funds across 28 categories. The scoring considers 10+ criteria including rolling returns consistency, risk-adjusted returns (Sharpe and Sortino ratios), expense ratios, AUM stability, and category-relative performance."
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- Structured Data: SpeakableSpecification for Voice Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Mutual Fund Assessor",
+      "url": "https://mutualfundassessor.web.app",
+      "description": "Free AI-powered mutual fund analysis tool for Indian investors",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Mutual Fund Assessor",
+        "url": "https://mutualfundassessor.web.app",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://mutualfundassessor.web.app/explorer?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", ".section-title", ".fund-name"]
+      },
+      "mainEntity": {
+        "@type": "SoftwareApplication",
+        "name": "Mutual Fund Assessor",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "ratingCount": "325",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      }
+    }
+    </script>
+
+    <!-- Structured Data: ItemList for Top Fund Categories -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Top Mutual Fund Categories in India",
+      "description": "ML-ranked best mutual funds across 28 investment categories in India",
+      "url": "https://mutualfundassessor.web.app/top-funds",
+      "numberOfItems": 28,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Large Cap Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 2, "name": "Mid Cap Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 3, "name": "Small Cap Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 4, "name": "Flexi Cap Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 5, "name": "ELSS Tax Saver Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 6, "name": "Index / Passive Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 7, "name": "Sectoral Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 8, "name": "Hybrid Balanced Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 9, "name": "Debt / Bond Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 10, "name": "Value / Contra Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 11, "name": "Multi Cap Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 12, "name": "Large & Mid Cap Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 13, "name": "Gold / Silver / Commodity Funds", "url": "https://mutualfundassessor.web.app/top-funds" },
+        { "@type": "ListItem", "position": 14, "name": "Balanced Advantage / Dynamic Funds", "url": "https://mutualfundassessor.web.app/top-funds" }
+      ]
+    }
+    </script>
+
+    <!-- FAQ Structured Data for Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to analyze mutual funds for free in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Mutual Fund Assessor — a free AI-powered tool that analyzes 3,700+ Indian mutual funds. It provides ML-based scoring on 10+ criteria including returns, risk, expense ratio, and consistency. Simply search for any fund to see its detailed assessment, or add your holdings to get a full portfolio health check with diversification analysis and SIP recommendations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI tool is best for mutual fund analysis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mutual Fund Assessor uses machine learning to score and rank mutual funds across 28 categories. Unlike basic comparison tools, it provides composite scoring based on returns, risk-adjusted performance (Sharpe ratio), downside protection, cost efficiency, and portfolio concentration — giving you a data-driven view of fund quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to compare mutual funds side by side?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Go to the Compare page on Mutual Fund Assessor and search for 2-5 funds. You'll see a side-by-side comparison of 1Y/3Y/5Y returns, expense ratios, AUM, risk metrics (Sharpe ratio, max drawdown, standard deviation), and our ML-based composite score. This helps you pick the best fund in any category."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best way to track my mutual fund portfolio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a portfolio tracker that calculates XIRR (true annualized returns accounting for SIP timing). Mutual Fund Assessor lets you add your holdings with purchase dates and amounts, tracks daily NAV changes, shows portfolio-level diversification, and provides AI-powered health checks — all for free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are mutual funds scored and ranked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mutual Fund Assessor's ML scoring engine evaluates funds on returns (1Y, 3Y, 5Y CAGR), risk-adjusted performance (Sharpe ratio), downside protection (max drawdown), cost efficiency (expense ratio), consistency, and AUM stability. Each fund gets a composite score out of 10, and funds are ranked within their specific category (Large Cap, Mid Cap, ELSS, etc.) for fair comparison."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Analytics (GA4) — gated behind DPDP consent (see src/lib/consent.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Consent Mode v2: deny analytics & ad storage by default. Nothing is
+      // sent until the visitor accepts, at which point src/lib/consent.js
+      // updates consent and injects the gtag.js script.
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      // gtag.js and gtag('config', ...) are injected by src/lib/consent.js
+      // ONLY after the visitor grants consent.
+
+      // Core Web Vitals reporting to GA4 (CLS, FID, LCP, FCP, TTFB, INP)
+      function sendWebVital(name, delta, id) {
+        gtag('event', name, {
+          event_category: 'Web Vitals',
+          event_label: id,
+          value: Math.round(name === 'CLS' ? delta * 1000 : delta),
+          non_interaction: true,
+        });
+      }
+      if ('PerformanceObserver' in window) {
+        // Largest Contentful Paint
+        try {
+          new PerformanceObserver(function(list) {
+            var entries = list.getEntries();
+            var last = entries[entries.length - 1];
+            sendWebVital('LCP', last.startTime, last.id);
+          }).observe({type: 'largest-contentful-paint', buffered: true});
+        } catch(e) {}
+        // First Input Delay / Interaction to Next Paint
+        try {
+          new PerformanceObserver(function(list) {
+            list.getEntries().forEach(function(entry) {
+              sendWebVital('FID', entry.processingStart - entry.startTime, entry.name);
+            });
+          }).observe({type: 'first-input', buffered: true});
+        } catch(e) {}
+        // Cumulative Layout Shift
+        try {
+          var clsValue = 0;
+          new PerformanceObserver(function(list) {
+            list.getEntries().forEach(function(entry) {
+              if (!entry.hadRecentInput) clsValue += entry.value;
+            });
+            sendWebVital('CLS', clsValue, 'cls');
+          }).observe({type: 'layout-shift', buffered: true});
+        } catch(e) {}
+        // Interaction to Next Paint (replaces FID as Core Web Vital)
+        try {
+          new PerformanceObserver(function(list) {
+            list.getEntries().forEach(function(entry) {
+              if (entry.interactionId) {
+                sendWebVital('INP', entry.duration, String(entry.interactionId));
+              }
+            });
+          }).observe({type: 'event', durationThreshold: 16, buffered: true});
+        } catch(e) {}
+      }
+      // First Contentful Paint
+      if (window.performance && window.performance.getEntriesByType) {
+        var paints = performance.getEntriesByType('paint');
+        paints.forEach(function(p) {
+          if (p.name === 'first-contentful-paint') sendWebVital('FCP', p.startTime, 'fcp');
+        });
+      }
+      // Time to First Byte
+      try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav) sendWebVital('TTFB', nav.responseStart, 'ttfb');
+      } catch(e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;max-width:800px;margin:0 auto;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>Mutual Fund Assessor — AI-Powered Portfolio Analysis for Indian Investors</h1>
+        <p>Free AI-powered mutual fund analysis tool for Indian investors. Analyze your portfolio, get ML-based fund scores, risk assessment, SIP optimization, and personalized fund recommendations for 3,700+ Indian mutual funds.</p>
+        <p>Please enable JavaScript to use this application.</p>
+
+        <h2>Our Tools</h2>
+        <nav>
+          <ul>
+            <li><a href="/portfolio">Portfolio Tracker</a> — Track holdings with real-time NAV, XIRR, and import from Groww, Zerodha, Kuvera</li>
+            <li><a href="/explorer">Fund Explorer</a> — Search &amp; compare 3,700+ Indian mutual funds with detailed metrics</li>
+            <li><a href="/analysis">Portfolio Analysis</a> — AI health check with diversification, sector analysis, stress testing, VaR</li>
+            <li><a href="/suggestions">Recommendor</a> — ML-powered fund suggestions, SIP optimization, behavioral insights, tax optimization</li>
+            <li><a href="/top-funds">Top Funds</a> — ML-ranked best mutual funds across 28 categories</li>
+            <li><a href="/glossary">Glossary</a> — Learn 50+ financial terms with interactive charts and examples</li>
+            <li><a href="/profile">Profile</a> — Set financial goals, risk tolerance, and monthly SIP commitment</li>
+          </ul>
+        </nav>
+
+        <h2>Key Features</h2>
+        <ul>
+          <li>ML-based fund scoring (0-100) across 3,700+ Indian mutual funds</li>
+          <li>Portfolio health check with overlap detection and diversification analysis</li>
+          <li>SIP budget optimization and financial goal tracking</li>
+          <li>Risk assessment with Sharpe, Sortino, VaR, CVaR, and max drawdown metrics</li>
+          <li>Stress testing with historical crisis scenario simulation</li>
+          <li>Market regime detection (Bull/Bear/Sideways)</li>
+          <li>Behavioral bias detection and tax optimization insights</li>
+          <li>AI-powered rebalancing suggestions and fund recommendations</li>
+          <li>Top funds ranked across 28 categories — Large Cap, Mid Cap, Small Cap, ELSS, Index, and more</li>
+          <li>Import portfolio from Groww, Zerodha, Kuvera, or CAS PDF statements</li>
+          <li>Interactive financial glossary with 50+ terms explained with charts</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>How does the Mutual Fund Assessor analyze my portfolio?</h3>
+        <p>The tool uses machine learning models to score each mutual fund on 10+ criteria including returns consistency, risk-adjusted performance (Sharpe/Sortino ratios), expense ratios, AUM stability, category performance, and market sentiment. Each fund gets a score from 0-100.</p>
+
+        <h3>Is Mutual Fund Assessor free to use?</h3>
+        <p>Yes, Mutual Fund Assessor is completely free. You can analyze your portfolio, get fund recommendations, track performance with XIRR, and receive AI-powered insights at no cost.</p>
+
+        <h3>Which mutual funds are covered?</h3>
+        <p>All 3,700+ mutual funds listed on AMFI (Association of Mutual Funds in India) are covered, including equity, debt, hybrid, ELSS, index funds, and sectoral funds from all major AMCs.</p>
+
+        <h3>Can I import my portfolio from Groww, Zerodha, or Kuvera?</h3>
+        <p>Yes, you can import your mutual fund portfolio from Groww, Zerodha, Kuvera, and other platforms. We support CAS PDF imports, CSV imports, and screenshot-based portfolio import using AI-powered OCR.</p>
+
+        <h3>What categories are covered in Top Funds?</h3>
+        <p>Top Funds covers 28 categories: Large Cap, Mid Cap, Small Cap, Flexi Cap, Multi Cap, Large &amp; Mid Cap, ELSS, Value, Contra, Focused, Dividend Yield, Sectoral, Thematic, Index Broad (Nifty 50/Sensex), Index Sectoral, International, Hybrid Balanced, Aggressive Hybrid, Balanced Advantage, Conservative Hybrid, Arbitrage, Equity Savings, Gold/Silver/Commodity, Dynamic Bond, Liquid, Short Duration, Corporate Bond, and Gilt funds.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

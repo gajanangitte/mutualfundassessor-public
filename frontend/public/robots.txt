@@ -1,0 +1,56 @@
+# Mutual Fund Assessor - Robots.txt
+# https://mutualfundassessor.web.app
+
+# All crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*?*sse_token=
+Disallow: /*?*token=
+
+# Googlebot - no crawl delay (Google ignores it anyway)
+User-agent: Googlebot
+Allow: /
+
+# Google Image Bot
+User-agent: Googlebot-Image
+Allow: /og-image.png
+Allow: /conch.png
+
+# Bingbot
+User-agent: Bingbot
+Crawl-delay: 2
+
+# Other bots
+User-agent: YandexBot
+Crawl-delay: 5
+
+# AI training bots - allow indexing but respect rate limits
+User-agent: GPTBot
+Allow: /glossary
+Allow: /top-funds
+Allow: /explorer
+Allow: /compare
+Allow: /screener
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Block bad bots
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+# Sitemap
+Sitemap: https://mutualfundassessor.web.app/sitemap.xml
