@@ -16,7 +16,7 @@
     "axios": "^1.13.5",
     "dompurify": "^3.3.3",
     "firebase": "^12.9.0",
-    "framer-motion": "^12.35.2",
+    "framer-motion": "^12.43.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-helmet-async": "^2.0.5",
